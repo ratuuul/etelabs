@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<BaseLayout
+  title="Search"
+  description="Search every lab and course on etelabs. Typos are fine, matches are fuzzy and full text."
+>
+  <div class="page">
+    <div class="container">
+      <div
+        class="search-page"
+        data-search
+        data-search-mode="page"
+        data-pagefind-ignore
+      >
+        <header class="search-page__head">
+          <h1>Find a lab.</h1>
+          <p>
+            Type a topic, a command or a course code. Typos still find the right page, and full-text
+            matching looks through every published lab.
+          </p>
+
+          <div class="search-box">
+            <Icon name="search" size={20} />
+            <input
+              class="search-input"
+              type="search"
+              data-search-input
+              placeholder="Try “normalization”, “joins” or “dbms”"
+              aria-label="Search labs, courses and topics"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              aria-controls="search-page-results"
+            />
+            <button type="button" class="search-box__clear" data-search-clear aria-label="Clear search" hidden>
+              <Icon name="x" size={17} />
+            </button>
+          </div>
+
+          <div class="search-filters search-page__filters" role="group" aria-label="Filter results">
+            <button type="button" class="search-filter" data-search-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="search-filter" data-search-filter="courses" aria-pressed="false">Courses</button>
+            <button type="button" class="search-filter" data-search-filter="labs" aria-pressed="false">Labs</button>
+          </div>
+        </header>
+
+        <p class="search-status search-page__status" data-search-status role="status" aria-live="polite"></p>
+        <ul
+          class="search-results search-page__results"
+          id="search-page-results"
+          data-search-results
+          role="listbox"
+          aria-label="Search results"
+        >
+        </ul>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

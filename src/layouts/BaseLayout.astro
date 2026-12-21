@@ -1,0 +1,118 @@
+---
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/nav.css';
+import '../styles/pages.css';
+import '../styles/prose.css';
+import '../styles/code.css';
+import '../styles/search.css';
+import '../styles/zoom.css';
+
+import satoshi400Url from '../assets/fonts/satoshi-400.woff2?url';
+import bricolageUrl from '../assets/fonts/bricolage-grotesque.woff2?url';
+import literata400Url from '../assets/fonts/literata-roman.woff2?url';
+
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import SearchDialog from '../components/SearchDialog.astro';
+import { SITE, absUrl, base, url, themeColor } from '../lib/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  bare?: boolean;
+  pageClass?: string;
+  ogImage?: string;
+  noIndex?: boolean;
+  ogType?: 'website' | 'article';
+}
+
+const {
+  title,
+  description = SITE.description,
+  bare = false,
+  pageClass = '',
+  ogImage = url('og.png'),
+  noIndex = false,
+  ogType = 'website',
+} = Astro.props;
+
+const site = import.meta.env.SITE ?? 'https://ratuuul.github.io';
+const canonical = new URL(Astro.url.pathname, site).href;
+const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} · Lab write-ups for RUET ETE students`;
+const ogImageAbs = new URL(ogImage, site).href;
+
+// Preload only the faces each layout actually paints first.
+const fontPreloads = bare
+  ? [satoshi400Url, bricolageUrl]
+  : ogType === 'article'
+    ? [satoshi400Url, bricolageUrl, literata400Url]
+    : [satoshi400Url, bricolageUrl];
+---
+
+<!doctype html>
+<html lang="en" data-base={base}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noIndex && <meta name="robots" content="noindex" />}
+    <meta name="generator" content={Astro.generator} />
+    <meta name="author" content={SITE.author} />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content={themeColor.light} />
+
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageAbs} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageAbs} />
+
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={url('apple-touch-icon.png')} />
+    <link rel="alternate" type="application/rss+xml" title="etelabs" href={absUrl('rss.xml')} />
+    {fontPreloads.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem('etelabs-theme');
+          var theme =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = theme;
+        } catch (error) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+  </head>
+  <body class:list={[{ 'page-hero': bare }, pageClass]}>
+    {!bare && <a class="skip-link" href="#main">Skip to content</a>}
+    {!bare && <Nav />}
+    <main id="main">
+      <slot />
+    </main>
+    {!bare && <Footer />}
+    {!bare && <SearchDialog />}
+    {
+      !bare && (
+        <script>
+          import '../scripts/search';
+          import '../scripts/site';
+          import '../scripts/zoom';
+        </script>
+      )
+    }
+  </body>
+</html>

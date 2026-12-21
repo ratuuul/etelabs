@@ -1,0 +1,65 @@
+---
+import BrandMark from './BrandMark.astro';
+import { SITE, url } from '../lib/site';
+import { courseSlug, courseUrl, getCourses, getLabsByCourse } from '../lib/content';
+
+const courses = await getCourses();
+const grouped = await getLabsByCourse();
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer" data-pagefind-ignore>
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <a class="footer__word" href={url('/')}>
+        <BrandMark size={28} />
+        <span>etelabs</span>
+      </a>
+      <p>Lab write-ups for the Electronics and Telecommunication Engineering department at RUET. Free to read, no account needed.</p>
+    </div>
+
+    <nav class="footer__col" aria-label="Explore">
+      <h2>Explore</h2>
+      <ul>
+        <li><a href={url('/')}>Home</a></li>
+        <li><a href={url('/labs/')}>Labs</a></li>
+        <li><a href={url('/search/')}>Search</a></li>
+        <li><a href={url('/about/')}>About</a></li>
+      </ul>
+    </nav>
+
+    <nav class="footer__col" aria-label="Courses">
+      <h2>Courses</h2>
+      <ul>
+        {
+          courses.slice(0, 5).map((course) => {
+            const slug = courseSlug(course);
+            const count = grouped.get(slug)?.length ?? 0;
+            return (
+              <li>
+                <a href={courseUrl(slug)}>
+                  {course.data.title} <span aria-hidden="true">({count})</span>
+                </a>
+              </li>
+            );
+          })
+        }
+        {courses.length === 0 && <li><a href={url('/labs/')}>All labs</a></li>}
+      </ul>
+    </nav>
+
+    <nav class="footer__col" aria-label="More">
+      <h2>More</h2>
+      <ul>
+        <li><a href={url('rss.xml')}>RSS feed</a></li>
+        <li><a href={SITE.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href={url('sitemap-index.xml')}>Sitemap</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="container footer__base">
+    <p>© {year} etelabs. Student-run. Not affiliated with or endorsed by RUET.</p>
+    <p>Built with Astro and Pagefind.</p>
+  </div>
+</footer>

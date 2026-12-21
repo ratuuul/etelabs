@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { url } from '../lib/site';
+---
+
+<BaseLayout title="Page not found" description="This page does not exist." noIndex>
+  <div class="page">
+    <div class="container">
+      <div class="not-found">
+        <p class="eyebrow">Error 404</p>
+        <p class="not-found__code" aria-hidden="true">404</p>
+        <h1>This page is not in the syllabus.</h1>
+        <p class="not-found__text">
+          The link may be old, or the lab may have moved to a different course. Search is the quickest
+          way back.
+        </p>
+        <div class="not-found__actions">
+          <a class="btn btn--primary" href={url('/labs/')}>
+            Browse labs
+            <Icon name="arrow-right" size={16} />
+          </a>
+          <button type="button" class="btn btn--soft" data-search-open aria-haspopup="dialog" aria-controls="site-search">
+            <Icon name="search" size={16} />
+            Search the site
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

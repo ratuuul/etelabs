@@ -1,0 +1,93 @@
+/* ==========================================================================
+   Expressive Code frame refinements. Colours live in ec-themes.mjs.
+   ========================================================================== */
+
+.expressive-code {
+  margin: 1.7em 0;
+}
+
+.expressive-code .frame {
+  border-radius: var(--radius-md);
+  box-shadow: none;
+  --ec-frm-inlBtnBg: var(--surface-2);
+  --ec-frm-inlBtnBgIdleOpa: 0.8;
+  --ec-frm-inlBtnBgHoverOrFocusOpa: 1;
+  --ec-frm-inlBtnBrd: var(--code-border);
+  --ec-frm-inlBtnBrdOpa: 1;
+  --ec-frm-inlBtnFg: var(--muted);
+  --ec-frm-edTabBarBg: var(--surface-2);
+  --ec-frm-edTabBarBrdCol: var(--code-border);
+  --ec-frm-edTabBarBrdBtmCol: var(--code-border);
+}
+
+.expressive-code .frame pre {
+  font-family: var(--font-mono);
+  font-variant-ligatures: none;
+  font-feature-settings: 'calt' 0;
+}
+
+.expressive-code figure.frame.has-title:not(.is-terminal) figcaption.header {
+  min-height: 2.3rem;
+  padding-inline: 1.15rem;
+  background: var(--surface-2);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+.expressive-code figure.frame.has-title figcaption.header span.title {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  background: none;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.expressive-code .frame.has-title pre {
+  border-top: 0;
+}
+
+.expressive-code .frame.has-title .copy {
+  inset-block-start: 0.3rem;
+  inset-inline-end: 0.55rem;
+}
+
+.expressive-code .copy {
+  opacity: 0;
+  transition: opacity 0.18s var(--ease);
+}
+
+.expressive-code .frame:hover .copy,
+.expressive-code .copy:focus-within {
+  opacity: 1;
+}
+
+.expressive-code .copy button {
+  border-radius: 8px;
+}
+
+.expressive-code .copy .feedback {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-radius: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+}
+
+.expressive-code pre::-webkit-scrollbar {
+  height: 8px;
+}
+
+.expressive-code pre::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 8px;
+}
+
+@media (hover: none) {
+  .expressive-code .copy {
+    opacity: 1;
+  }
+}

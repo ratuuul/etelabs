@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" role="img" aria-labelledby="er-title er-desc">
+  <title id="er-title">Library schema in crow's foot notation</title>
+  <desc id="er-desc">Five tables: Publisher, Book, Book_copy, Member and Loan. Publisher publishes many books. Book has many copies. Member places many loans and each loan belongs to one book copy. Primary keys are name, isbn, (isbn, copy_no), member_id and (member_id, isbn, copy_no, issue_date).</desc>
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#e4dfd3"/>
+    </pattern>
+    <filter id="card" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#1a2338" flood-opacity="0.09"/>
+    </filter>
+    <style>
+      .tti { font-family: 'Satoshi','Helvetica Neue',Arial,sans-serif; }
+      .col { font-family: 'Helvetica Neue',Arial,sans-serif; }
+      .mono { font-family: ui-monospace,'DejaVu Sans Mono',Menlo,monospace; }
+      .rel { font-family: 'Helvetica Neue',Arial,sans-serif; font-size: 13px; fill: #5c6575; }
+      .card { font-family: 'DejaVu Sans Mono',Menlo,monospace; font-size: 12.5px; font-weight: 700; fill: #1a41bd; }
+    </style>
+  </defs>
+  <rect width="960" height="620" rx="18" fill="#f8f7f3"/>
+  <rect width="960" height="620" rx="18" fill="url(#dots)"/>
+  <rect x="0.5" y="0.5" width="959" height="619" rx="17.5" fill="none" stroke="#e2ddd1"/>
+  <line x1="272" y1="116" x2="360" y2="116" stroke="#8c94a3" stroke-width="1.8"/>
+  <line x1="294" y1="109" x2="294" y2="123" stroke="#8c94a3" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M360 105 L378 116 L360 127 M378 116 L360 116" fill="none" stroke="#8c94a3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="316" y="102" text-anchor="middle" class="rel">publishes</text>
+  <text x="308" y="138" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#1a41bd">1</text>
+  <text x="342" y="138" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#1a41bd">N</text>
+  <line x1="600" y1="112" x2="688" y2="112" stroke="#8c94a3" stroke-width="1.8"/>
+  <line x1="620" y1="105" x2="620" y2="119" stroke="#8c94a3" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M688 101 L706 112 L688 123 M706 112 L688 112" fill="none" stroke="#8c94a3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="644" y="98" text-anchor="middle" class="rel">has</text>
+  <text x="634" y="134" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#1a41bd">1</text>
+  <text x="670" y="134" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#1a41bd">N</text>
+  <line x1="272" y1="452" x2="360" y2="452" stroke="#8c94a3" stroke-width="1.8"/>
+  <line x1="294" y1="445" x2="294" y2="459" stroke="#8c94a3" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M360 441 L378 452 L360 463 M378 452 L360 452" fill="none" stroke="#8c94a3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="316" y="438" text-anchor="middle" class="rel">places</text>
+  <text x="308" y="474" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#1a41bd">1</text>
+  <text x="342" y="474" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#1a41bd">N</text>
+  <path d="M808 184 V420 H600" fill="none" stroke="#8c94a3" stroke-width="1.8" stroke-linejoin="round"/>
+  <line x1="801" y1="206" x2="815" y2="206" stroke="#8c94a3" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M600 409 L582 420 L600 431 M582 420 L600 420" fill="none" stroke="#8c94a3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="712" y="408" text-anchor="middle" class="rel">is lent as</text>
+  <text x="824" y="214" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#1a41bd">1</text>
+  <text x="614" y="402" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#1a41bd">N</text>
+  <g filter="url(#card)">
+    <rect x="32" y="52" width="240" height="132" rx="11" fill="#ffffff" stroke="#d8d2c5" stroke-width="1.2"/>
+    <path d="M43 52 h218 a11 11 0 0 1 11 11 v25 h-240 v-25 a11 11 0 0 1 11 -11 z" fill="#13213f"/>
+    <text x="46" y="75" class="tti" font-size="13" font-weight="700" letter-spacing="1.1" fill="#f6f0e3">PUBLISHER</text>
+    <line x1="32" y1="88" x2="272" y2="88" stroke="#eeeae0" stroke-width="1"/>
+    <text x="46" y="109" class="mono" font-size="13.5" fill="#232a36">name</text>
+    <rect x="226.8" y="95" width="35.2" height="18" rx="4" fill="#e9efff"/>
+    <text x="244.4" y="107.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" letter-spacing="0.3" fill="#1a41bd">PK</text>
+    <line x1="32" y1="120" x2="272" y2="120" stroke="#eeeae0" stroke-width="1"/>
+    <text x="46" y="141" class="mono" font-size="13.5" fill="#232a36">city</text>
+    <line x1="32" y1="152" x2="272" y2="152" stroke="#eeeae0" stroke-width="1"/>
+    <text x="46" y="173" class="mono" font-size="13.5" fill="#232a36">country</text>
+  </g>
+  <g filter="url(#card)">
+    <rect x="360" y="52" width="240" height="196" rx="11" fill="#ffffff" stroke="#d8d2c5" stroke-width="1.2"/>
+    <path d="M371 52 h218 a11 11 0 0 1 11 11 v25 h-240 v-25 a11 11 0 0 1 11 -11 z" fill="#13213f"/>
+    <text x="374" y="75" class="tti" font-size="13" font-weight="700" letter-spacing="1.1" fill="#f6f0e3">BOOK</text>
+    <line x1="360" y1="88" x2="600" y2="88" stroke="#eeeae0" stroke-width="1"/>
+    <text x="374" y="109" class="mono" font-size="13.5" fill="#232a36">isbn</text>
+    <rect x="554.8" y="95" width="35.2" height="18" rx="4" fill="#e9efff"/>
+    <text x="572.4" y="107.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" letter-spacing="0.3" fill="#1a41bd">PK</text>
+    <line x1="360" y1="120" x2="600" y2="120" stroke="#eeeae0" stroke-width="1"/>
+    <text x="374" y="141" class="mono" font-size="13.5" fill="#232a36">title</text>
+    <line x1="360" y1="152" x2="600" y2="152" stroke="#eeeae0" stroke-width="1"/>
+    <text x="374" y="173" class="mono" font-size="13.5" fill="#232a36">edition</text>
+    <line x1="360" y1="184" x2="600" y2="184" stroke="#eeeae0" stroke-width="1"/>
+    <text x="374" y="205" class="mono" font-size="13.5" fill="#232a36">year</text>
+    <line x1="360" y1="216" x2="600" y2="216" stroke="#eeeae0" stroke-width="1"/>
+    <text x="374" y="237" class="mono" font-size="13.5" fill="#232a36">publisher_name</text>
+    <rect x="554.8" y="223" width="35.2" height="18" rx="4" fill="#f1ede4"/>
+    <text x="572.4" y="235.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" letter-spacing="0.3" fill="#5c6575">FK</text>
+  </g>
+  <g filter="url(#card)">
+    <rect x="688" y="52" width="240" height="132" rx="11" fill="#ffffff" stroke="#d8d2c5" stroke-width="1.2"/>
+    <path d="M699 52 h218 a11 11 0 0 1 11 11 v25 h-240 v-25 a11 11 0 0 1 11 -11 z" fill="#13213f"/>
+    <text x="702" y="75" class="tti" font-size="13" font-weight="700" letter-spacing="1.1" fill="#f6f0e3">BOOK_COPY</text>
+    <rect x="864" y="62" width="52" height="17" rx="4" fill="none" stroke="#e8c47c" stroke-width="1"/>
+    <text x="890" y="74" text-anchor="middle" class="mono" font-size="8.5" font-weight="700" letter-spacing="0.8" fill="#f0cd8a">WEAK</text>
+    <line x1="688" y1="88" x2="928" y2="88" stroke="#eeeae0" stroke-width="1"/>
+    <text x="702" y="109" class="mono" font-size="13.5" fill="#232a36">isbn</text>
+    <rect x="863.0" y="95" width="55.0" height="18" rx="4" fill="#e9efff"/>
+    <text x="890.5" y="107.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" letter-spacing="0.3" fill="#1a41bd">PK,FK</text>
+    <line x1="688" y1="120" x2="928" y2="120" stroke="#eeeae0" stroke-width="1"/>
+    <text x="702" y="141" class="mono" font-size="13.5" fill="#232a36">copy_no</text>
+    <rect x="882.8" y="127" width="35.2" height="18" rx="4" fill="#e9efff"/>
+    <text x="900.4" y="139.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" letter-spacing="0.3" fill="#1a41bd">PK</text>
+    <line x1="688" y1="152" x2="928" y2="152" stroke="#eeeae0" stroke-width="1"/>
+    <text x="702" y="173" class="mono" font-size="13.5" fill="#232a36">shelf</text>
+  </g>
+  <g filter="url(#card)">
+    <rect x="32" y="392" width="240" height="164" rx="11" fill="#ffffff" stroke="#d8d2c5" stroke-width="1.2"/>
+    <path d="M43 392 h218 a11 11 0 0 1 11 11 v25 h-240 v-25 a11 11 0 0 1 11 -11 z" fill="#13213f"/>
+    <text x="46" y="415" class="tti" font-size="13" font-weight="700" letter-spacing="1.1" fill="#f6f0e3">MEMBER</text>
+    <line x1="32" y1="428" x2="272" y2="428" stroke="#eeeae0" stroke-width="1"/>
+    <text x="46" y="449" class="mono" font-size="13.5" fill="#232a36">member_id</text>
+    <rect x="226.8" y="435" width="35.2" height="18" rx="4" fill="#e9efff"/>
+    <text x="244.4" y="447.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" letter-spacing="0.3" fill="#1a41bd">PK</text>
+    <line x1="32" y1="460" x2="272" y2="460" stroke="#eeeae0" stroke-width="1"/>
+    <text x="46" y="481" class="mono" font-size="13.5" fill="#232a36">name</text>
+    <line x1="32" y1="492" x2="272" y2="492" stroke="#eeeae0" stroke-width="1"/>
+    <text x="46" y="513" class="mono" font-size="13.5" fill="#232a36">email</text>
+    <line x1="32" y1="524" x2="272" y2="524" stroke="#eeeae0" stroke-width="1"/>
+    <text x="46" y="545" class="mono" font-size="13.5" fill="#232a36">joined_on</text>
+  </g>
+  <g filter="url(#card)">
+    <rect x="360" y="340" width="240" height="228" rx="11" fill="#ffffff" stroke="#d8d2c5" stroke-width="1.2"/>
+    <path d="M371 340 h218 a11 11 0 0 1 11 11 v25 h-240 v-25 a11 11 0 0 1 11 -11 z" fill="#13213f"/>
+    <text x="374" y="363" class="tti" font-size="13" font-weight="700" letter-spacing="1.1" fill="#f6f0e3">LOAN</text>
+    <line x1="360" y1="376" x2="600" y2="376" stroke="#eeeae0" stroke-width="1"/>
+    <text x="374" y="397" class="mono" font-size="13.5" fill="#232a36">member_id</text>
+    <rect x="535.0" y="383" width="55.0" height="18" rx="4" fill="#e9efff"/>
+    <text x="562.5" y="395.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" letter-spacing="0.3" fill="#1a41bd">PK,FK</text>
+    <line x1="360" y1="408" x2="600" y2="408" stroke="#eeeae0" stroke-width="1"/>
+    <text x="374" y="429" class="mono" font-size="13.5" fill="#232a36">isbn</text>
+    <rect x="535.0" y="415" width="55.0" height="18" rx="4" fill="#e9efff"/>
+    <text x="562.5" y="427.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" letter-spacing="0.3" fill="#1a41bd">PK,FK</text>
+    <line x1="360" y1="440" x2="600" y2="440" stroke="#eeeae0" stroke-width="1"/>
+    <text x="374" y="461" class="mono" font-size="13.5" fill="#232a36">copy_no</text>
+    <rect x="535.0" y="447" width="55.0" height="18" rx="4" fill="#e9efff"/>
+    <text x="562.5" y="459.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" letter-spacing="0.3" fill="#1a41bd">PK,FK</text>
+    <line x1="360" y1="472" x2="600" y2="472" stroke="#eeeae0" stroke-width="1"/>
+    <text x="374" y="493" class="mono" font-size="13.5" fill="#232a36">issue_date</text>
+    <rect x="554.8" y="479" width="35.2" height="18" rx="4" fill="#e9efff"/>
+    <text x="572.4" y="491.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" letter-spacing="0.3" fill="#1a41bd">PK</text>
+    <line x1="360" y1="504" x2="600" y2="504" stroke="#eeeae0" stroke-width="1"/>
+    <text x="374" y="525" class="mono" font-size="13.5" fill="#232a36">due_date</text>
+    <line x1="360" y1="536" x2="600" y2="536" stroke="#eeeae0" stroke-width="1"/>
+    <text x="374" y="557" class="mono" font-size="13.5" fill="#232a36">return_date</text>
+  </g>
+  <g transform="translate(32 596)">
+    <rect x="0" y="-12" width="22" height="17" rx="4" fill="#e9efff"/>
+    <text x="11" y="0.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#1a41bd">PK</text>
+    <text x="30" y="0.5" class="tti" font-size="12" fill="#5c6575">primary key</text>
+    <rect x="118" y="-12" width="22" height="17" rx="4" fill="#f1ede4"/>
+    <text x="129" y="0.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#5c6575">FK</text>
+    <text x="148" y="0.5" class="tti" font-size="12" fill="#5c6575">foreign key</text>
+    <text x="252" y="0.5" class="tti" font-size="12" fill="#5c6575">LOAN resolves the many-to-many borrows relationship.</text>
+  </g>
+</svg>

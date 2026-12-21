@@ -1,0 +1,272 @@
+/* ==========================================================================
+   Image zoom viewer: a native modal dialog with a FLIP transition from the
+   inline figure, plus pan and stepped zoom inside the viewer.
+   ========================================================================== */
+
+html.is-zoom-open,
+html.is-zoom-open body {
+  overflow: hidden;
+}
+
+.zoom {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #f4f7ff;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  cursor: url('../assets/cursor/arrow-hover.svg') 2 2, default;
+}
+
+.zoom[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+.zoom::backdrop {
+  background: rgba(5, 8, 16, 0.84);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  backdrop-filter: blur(14px) saturate(1.1);
+}
+
+.zoom[open]::backdrop {
+  animation: zoom-backdrop-in 0.34s var(--ease) both;
+}
+
+.zoom.is-closing::backdrop {
+  animation: zoom-backdrop-out 0.26s ease both;
+}
+
+@keyframes zoom-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes zoom-backdrop-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.zoom:focus {
+  outline: none;
+}
+
+.zoom :focus-visible {
+  outline: 2px solid #a9c1ff;
+  outline-offset: 3px;
+}
+
+/* ------------------------------------------------------------- top bar */
+.zoom__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: max(14px, env(safe-area-inset-top)) 20px 4px;
+}
+
+.zoom__eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(214, 224, 246, 0.58);
+}
+
+.zoom__tools {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: rgba(18, 23, 35, 0.74);
+  box-shadow:
+    0 16px 36px -18px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+}
+
+.zoom__btn,
+.zoom__level {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  border-radius: var(--radius-pill);
+  color: rgba(242, 246, 255, 0.88);
+  transition:
+    background-color 0.18s var(--ease),
+    color 0.18s var(--ease),
+    opacity 0.18s var(--ease);
+}
+
+.zoom__btn {
+  width: 36px;
+}
+
+.zoom__btn:hover:not(:disabled),
+.zoom__level:hover {
+  background: rgba(255, 255, 255, 0.11);
+  color: #ffffff;
+}
+
+.zoom__btn:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+
+.zoom__btn[data-zoom-close]:hover {
+  background: rgba(255, 107, 107, 0.18);
+  color: #ffd4d4;
+}
+
+.zoom__level {
+  min-width: 56px;
+  padding: 0 8px;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.zoom__divider {
+  width: 1px;
+  height: 18px;
+  margin-inline: 3px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* --------------------------------------------------------------- stage */
+.zoom__stage {
+  position: relative;
+  min-height: 0;
+  padding: 10px 24px;
+  overflow: hidden;
+}
+
+.zoom__canvas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.zoom__img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 10px;
+  box-shadow: 0 34px 90px -32px rgba(0, 0, 0, 0.9);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  touch-action: none;
+  transform-origin: center center;
+  transform: translate3d(var(--zoom-x, 0px), var(--zoom-y, 0px), 0) scale(var(--zoom-scale, 1));
+  transition: transform 0.26s var(--ease);
+  cursor: url('../assets/cursor/arrow-hover.svg') 2 2, zoom-in;
+}
+
+.zoom__img.is-zoomed {
+  cursor: grab;
+}
+
+.zoom__img.is-dragging {
+  cursor: grabbing;
+  transition: none;
+}
+
+.zoom__img.is-instant {
+  transition: none;
+}
+
+/* -------------------------------------------------------------- footer */
+.zoom__bottom {
+  display: grid;
+  gap: 5px;
+  padding: 4px 24px max(16px, env(safe-area-inset-bottom));
+  text-align: center;
+}
+
+.zoom__caption {
+  max-width: 72ch;
+  margin-inline: auto;
+  color: rgba(238, 243, 253, 0.88);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.zoom__caption:empty {
+  display: none;
+}
+
+.zoom__hint {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: rgba(206, 218, 240, 0.5);
+}
+
+@media (max-width: 600px) {
+  .zoom__top {
+    padding-inline: 12px;
+  }
+
+  .zoom__eyebrow {
+    display: none;
+  }
+
+  .zoom__tools {
+    margin-left: auto;
+  }
+
+  .zoom__stage {
+    padding: 8px 12px;
+  }
+
+  .zoom__bottom {
+    padding-inline: 16px;
+  }
+
+  .zoom__caption {
+    font-size: 0.82rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zoom[open]::backdrop,
+  .zoom.is-closing::backdrop {
+    animation: none;
+  }
+
+  .zoom__img {
+    transition: none;
+  }
+}

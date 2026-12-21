@@ -1,0 +1,94 @@
+---
+import BrandMark from './BrandMark.astro';
+import Icon from './Icon.astro';
+import { base, url } from '../lib/site';
+
+const path = Astro.url.pathname;
+const rel = path.startsWith(base) ? path.slice(base.length) : path.replace(/^\/+/, '');
+
+const section = rel.startsWith('labs')
+  ? 'labs'
+  : rel.startsWith('about')
+    ? 'about'
+    : rel.startsWith('search')
+      ? 'search'
+      : rel === '' || rel === 'index.html'
+        ? 'home'
+        : '';
+
+const current = (key: string) => (section === key ? 'page' : undefined);
+
+const items = [
+  { key: 'home', label: 'Home', href: url('/'), icon: 'home' },
+  { key: 'labs', label: 'Labs', href: url('/labs/'), icon: 'flask' },
+  { key: 'search', label: 'Search', href: url('/search/'), icon: 'search', search: true },
+  { key: 'about', label: 'About', href: url('/about/'), icon: 'user' },
+] as const;
+---
+
+<header class="site-chrome" data-chrome data-pagefind-ignore>
+  <a class="brand-chip glass" href={url('/')} aria-label="etelabs home">
+    <BrandMark size={32} />
+    <span>etelabs</span>
+  </a>
+
+  <nav class="pill glass" aria-label="Primary" data-nav-pill>
+    <span class="pill__glider is-noanim" aria-hidden="true"></span>
+    {
+      items.map((item) =>
+        item.search ? (
+          <button
+            type="button"
+            class="pill__item"
+            data-search-open
+            aria-haspopup="dialog"
+            aria-controls="site-search"
+          >
+            <Icon name={item.icon} />
+            <span class="pill__label">{item.label}</span>
+            <kbd class="pill__kbd" data-kbd-shortcut>⌘K</kbd>
+          </button>
+        ) : (
+          <a class="pill__item" href={item.href} aria-current={current(item.key)}>
+            <Icon name={item.icon} />
+            <span class="pill__label">{item.label}</span>
+          </a>
+        ),
+      )
+    }
+    <span class="pill__sep" aria-hidden="true"></span>
+    <button type="button" class="pill__item pill__item--icon" data-theme-toggle aria-label="Switch to dark mode">
+      <Icon name="moon" class="theme-icon theme-icon--moon" />
+      <Icon name="sun" class="theme-icon theme-icon--sun" />
+    </button>
+  </nav>
+
+  <nav class="dock glass" aria-label="Primary">
+    {
+      items.map((item) =>
+        item.search ? (
+          <button
+            type="button"
+            class="dock__item"
+            data-search-open
+            aria-haspopup="dialog"
+            aria-controls="site-search"
+          >
+            <Icon name={item.icon} />
+            <span>{item.label}</span>
+          </button>
+        ) : (
+          <a class="dock__item" href={item.href} aria-current={current(item.key)}>
+            <Icon name={item.icon} />
+            <span>{item.label}</span>
+          </a>
+        ),
+      )
+    }
+    <button type="button" class="dock__item" data-theme-toggle aria-label="Switch to dark mode">
+      <Icon name="moon" class="theme-icon theme-icon--moon" />
+      <Icon name="sun" class="theme-icon theme-icon--sun" />
+      <span>Theme</span>
+    </button>
+  </nav>
+</header>

@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import {
+  courseSlug,
+  courseUrl,
+  courseUpdated,
+  formatDate,
+  getCourses,
+  getLabsByCourse,
+  pad2,
+} from '../../lib/content';
+import { url } from '../../lib/site';
+
+const courses = await getCourses();
+const grouped = await getLabsByCourse();
+const cards = courses.map((course, index) => {
+  const slug = courseSlug(course);
+  const labs = grouped.get(slug) ?? [];
+  return {
+    course,
+    slug,
+    labs,
+    folio: pad2(index + 1),
+    updated: courseUpdated(course, labs),
+  };
+});
+const totalLabs = cards.reduce((sum, card) => sum + card.labs.length, 0);
+---
+
+<BaseLayout
+  title="Labs"
+  description="Every course on etelabs, with its labs in reading order. DBMS, Python, machine learning and more from the RUET ETE syllabus."
+>
+  <div class="page">
+    <div class="container">
+      <header class="masthead">
+        <h1 class="masthead__title">Labs, by course.</h1>
+        <p class="masthead__lede">
+          Pick a course to see its labs in reading order. Each lab covers one topic in full, from setup
+          to the finished output.
+        </p>
+
+        <div class="masthead__row">
+          <button type="button" class="search-trigger" data-search-open aria-haspopup="dialog" aria-controls="site-search">
+            <Icon name="search" size={18} />
+            <span class="search-trigger__text">Search labs and topics</span>
+            <kbd class="search-trigger__kbd" data-kbd-shortcut>⌘K</kbd>
+          </button>
+
+          {
+            cards.length > 0 && (
+              <div class="masthead__stats">
+                <span><strong>{cards.length}</strong>{cards.length === 1 ? 'course' : 'courses'}</span>
+                <span><strong>{totalLabs}</strong>{totalLabs === 1 ? 'lab' : 'labs'}</span>
+              </div>
+            )
+          }
+        </div>
+      </header>
+
+      {
+        cards.length > 0 ? (
+          <div class="course-grid">
+            {cards.map(({ course, slug, labs, folio, updated }) => (
+              <a class="course-card" href={courseUrl(slug)}>
+                <span class="course-card__folio" aria-hidden="true">{folio}</span>
+                <div class="course-card__top">
+                  {course.data.code ? (
+                    <span class="code-chip">{course.data.code}</span>
+                  ) : (
+                    <span class="chip-soft">Course</span>
+                  )}
+                  <span class="course-card__count">
+                    {labs.length} {labs.length === 1 ? 'lab' : 'labs'}
+                  </span>
+                </div>
+                <div class="course-card__main">
+                  <h2>{course.data.title}</h2>
+                  <p>{course.data.description}</p>
+                </div>
+                <div class="course-card__foot">
+                  <span>{updated ? `Updated ${formatDate(updated)}` : 'Open course'}</span>
+                  <span class="course-card__go">
+                    View course
+                    <Icon name="arrow-up-right" size={16} />
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
+        ) : (
+          <div class="empty-state catalogue__empty">
+            <span class="empty-state__icon"><Icon name="flask" size={20} /></span>
+            <h2>No labs published yet</h2>
+            <p>
+              Courses will appear here as soon as the first write-up goes live. If you are running the
+              site locally, run <code>npm run new</code> to scaffold a course and its first lab.
+            </p>
+            <a class="btn btn--soft" href={url('/about/')}>
+              About this project
+              <Icon name="arrow-right" size={16} />
+            </a>
+          </div>
+        )
+      }
+    </div>
+  </div>
+</BaseLayout>

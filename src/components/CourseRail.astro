@@ -1,0 +1,97 @@
+---
+import Icon from './Icon.astro';
+import { courseUrl, labUrl, pad2, type CourseEntry, type LabEntry } from '../lib/content';
+
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  course: CourseEntry;
+  courseSlug: string;
+  labs: LabEntry[];
+  currentId: string;
+  headings: Heading[];
+  idPrefix?: string;
+}
+
+const { course, courseSlug, labs, currentId, headings, idPrefix = 'rail' } = Astro.props;
+const toc = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+const currentIndex = labs.findIndex((lab) => lab.id === currentId);
+const total = labs.length;
+const position = Math.min(total, Math.max(1, currentIndex + 1));
+const percent = total > 0 ? Math.round((position / total) * 100) : 0;
+---
+
+<div class="rail" data-toc>
+  <div class="rail__head">
+    <a class="rail__course" href={courseUrl(courseSlug)}>
+      <span class="rail__code">
+        {course.data.code ?? 'Course'}
+        <Icon name="arrow-up-right" size={13} />
+      </span>
+      <span class="rail__name">{course.data.title}</span>
+    </a>
+
+    {
+      total > 0 && (
+        <div class="rail__progress">
+          <div class="rail__progress-row">
+            <span>Lab {pad2(position)} of {pad2(total)}</span>
+            <span>{percent}%</span>
+          </div>
+          <div
+            class="rail__bar"
+            role="progressbar"
+            aria-label="Position in course"
+            aria-valuemin={1}
+            aria-valuemax={total}
+            aria-valuenow={position}
+          >
+            <span style={`width: ${percent}%`} />
+          </div>
+        </div>
+      )
+    }
+  </div>
+
+  <nav class="rail__group" aria-label="Labs in this course">
+    <p class="rail__label">
+      <span>Labs in this course</span>
+      <span class="rail__label-count">{pad2(total)}</span>
+    </p>
+    <ol class="rail__list">
+      {
+        labs.map((lab, index) => (
+          <li>
+            <a href={labUrl(lab)} aria-current={lab.id === currentId ? 'page' : undefined}>
+              <span class="rail__num">{pad2(index + 1)}</span>
+              <span class="rail__item-title">{lab.data.title}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </nav>
+
+  {
+    toc.length > 0 && (
+      <nav class="rail__group" aria-label="On this page">
+        <p class="rail__label">
+          <span>On this page</span>
+        </p>
+        <ul class="rail__toc">
+          {toc.map((heading, index) => (
+            <li class={heading.depth === 3 ? 'is-sub' : undefined}>
+              <a href={`#${heading.slug}`} data-toc-link={`${idPrefix}-${index}`}>
+                {heading.text}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )
+  }
+</div>

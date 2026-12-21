@@ -1,0 +1,232 @@
+---
+import { render } from 'astro:content';
+import { Image } from 'astro:assets';
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Icon from '../../../components/Icon.astro';
+import CourseRail from '../../../components/CourseRail.astro';
+import {
+  courseSlug,
+  courseUrl,
+  formatDate,
+  getCourseLabs,
+  getCourses,
+  headingText,
+  isoDate,
+  labCourseSlug,
+  labSlug,
+  labUrl,
+  nextLab,
+  pad2,
+  previousLab,
+  readingMinutes,
+  type CourseEntry,
+  type LabEntry,
+} from '../../../lib/content';
+import { SITE, absUrl, url } from '../../../lib/site';
+
+export const getStaticPaths: GetStaticPaths = async () => {
+  const courses = await getCourses();
+  const paths = [];
+  for (const course of courses) {
+    const slug = courseSlug(course);
+    const labs = await getCourseLabs(slug);
+    for (const lab of labs) {
+      paths.push({
+        params: { course: slug, slug: labSlug(lab) },
+        props: { course, lab, labs },
+      });
+    }
+  }
+  return paths;
+};
+
+interface Props {
+  course: CourseEntry;
+  lab: LabEntry;
+  labs: LabEntry[];
+}
+
+const { course, lab, labs } = Astro.props;
+const slug = courseSlug(course);
+const { Content, headings } = await render(lab);
+const index = labs.findIndex((item) => item.id === lab.id);
+const prev = previousLab(labs, lab);
+const next = nextLab(labs, lab);
+const minutes = readingMinutes(lab);
+const tocHeadings = headings
+  .filter((heading) => heading.depth === 2 || heading.depth === 3)
+  .map((heading) => ({ ...heading, text: headingText(heading.text) }));
+
+const prevCard = prev
+  ? {
+      href: labUrl(prev),
+      dir: 'Previous lab',
+      icon: 'arrow-left' as const,
+      title: prev.data.title,
+    }
+  : {
+      href: courseUrl(slug),
+      dir: 'Back to course',
+      icon: 'arrow-left' as const,
+      title: course.data.title,
+    };
+
+const nextCard = next
+  ? {
+      href: labUrl(next),
+      dir: 'Next lab',
+      icon: 'arrow-right' as const,
+      title: next.data.title,
+    }
+  : {
+      href: courseUrl(slug),
+      dir: 'Finished this course',
+      icon: 'arrow-right' as const,
+      title: `Back to ${course.data.title}`,
+    };
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: lab.data.title,
+  description: lab.data.description,
+  dateModified: isoDate(lab.data.updated),
+  author: { '@type': 'Person', name: SITE.author },
+  publisher: { '@type': 'Organization', name: SITE.name },
+  mainEntityOfPage: absUrl(`labs/${slug}/${labSlug(lab)}/`),
+  isPartOf: { '@type': 'Course', name: course.data.title },
+};
+---
+
+<BaseLayout
+  title={lab.data.title}
+  description={lab.data.description}
+  pageClass="article-page"
+  ogType="article"
+>
+  <div class="progress" aria-hidden="true"><span data-progress></span></div>
+
+  <div class="container article-shell">
+    <aside class="course-rail" aria-label="Course contents" data-pagefind-ignore>
+      <CourseRail
+        course={course}
+        courseSlug={slug}
+        labs={labs}
+        currentId={lab.id}
+        headings={tocHeadings}
+        idPrefix="desktop"
+      />
+    </aside>
+
+    <div class="article-wrap">
+      <details class="toc-drawer" data-pagefind-ignore>
+        <summary class="toc-drawer__btn glass">
+          <Icon name="list" size={16} />
+          <span>Contents</span>
+          <span class="toc-drawer__pos" aria-hidden="true">{pad2(index + 1)} / {pad2(labs.length)}</span>
+          <Icon name="chevron-down" size={15} />
+        </summary>
+        <div class="toc-drawer__panel">
+          <CourseRail
+            course={course}
+            courseSlug={slug}
+            labs={labs}
+            currentId={lab.id}
+            headings={tocHeadings}
+            idPrefix="mobile"
+          />
+        </div>
+      </details>
+
+      <article class="article" data-pagefind-body>
+        <span hidden data-pagefind-meta="kind">lab</span>
+        <span hidden data-pagefind-meta="course">{course.data.title}</span>
+        {course.data.code && <span hidden data-pagefind-meta="code">{course.data.code}</span>}
+
+        <header class="article__head">
+          <nav class="crumbs" aria-label="Breadcrumb" data-pagefind-ignore>
+            <a href={url('/labs/')}>Labs</a>
+            <Icon name="chevron-right" size={14} />
+            <a href={courseUrl(slug)}>{course.data.title}</a>
+          </nav>
+
+          <div class="article__chips" data-pagefind-ignore>
+            {course.data.code && <span class="code-chip">{course.data.code}</span>}
+            <span class="lab-count">Lab {pad2(index + 1)} of {pad2(labs.length)}</span>
+          </div>
+
+          <h1 data-pagefind-meta="title">{lab.data.title}</h1>
+          <p class="article__lede">{lab.data.description}</p>
+
+          <div class="article__meta" data-pagefind-ignore>
+            <span class="avatar" aria-hidden="true">et</span>
+            <span>{SITE.author}</span>
+            <span class="meta-dot" aria-hidden="true"></span>
+            <span class="meta-row__item">
+              <Icon name="calendar" size={15} />
+              <time datetime={isoDate(lab.data.updated)}>{formatDate(lab.data.updated)}</time>
+            </span>
+            <span class="meta-dot" aria-hidden="true"></span>
+            <span class="meta-row__item">
+              <Icon name="clock" size={15} />
+              {minutes} min read
+            </span>
+          </div>
+        </header>
+
+        {
+          lab.data.sample && (
+            <p class="sample-note" data-pagefind-ignore>
+              <span>
+                <strong>Sample write-up.</strong> This page shows the finished layout. Replace or delete it
+                when the real lab notes are ready.
+              </span>
+            </p>
+          )
+        }
+
+        {
+          lab.data.cover && (
+            <figure class="article__cover">
+              <Image src={lab.data.cover} alt={lab.data.coverAlt ?? ''} loading="eager" />
+            </figure>
+          )
+        }
+
+        <div class="prose">
+          <Content />
+        </div>
+
+        {
+          lab.data.tags.length > 0 && (
+            <div class="article__tags" data-pagefind-ignore>
+              {lab.data.tags.map((tag) => (
+                <span class="tag-chip">{tag}</span>
+              ))}
+            </div>
+          )
+        }
+
+        <nav class="pager" aria-label="Course navigation" data-pagefind-ignore>
+          <a class="pager__card" href={prevCard.href} rel="prev">
+            <span class="pager__dir">
+              <Icon name="arrow-left" size={14} />
+              {prevCard.dir}
+            </span>
+            <span class="pager__title">{prevCard.title}</span>
+          </a>
+          <a class="pager__card pager__card--next" href={nextCard.href} rel="next">
+            <span class="pager__dir">
+              {nextCard.dir}
+              <Icon name="arrow-right" size={14} />
+            </span>
+            <span class="pager__title">{nextCard.title}</span>
+          </a>
+        </nav>
+      </article>
+    </div>
+  </div>
+
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</BaseLayout>

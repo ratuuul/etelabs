@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroCloud from '../components/HeroCloud.astro';
+import '../styles/home.css';
+import { getCourses, getLabs } from '../lib/content';
+
+const [courses, labs] = await Promise.all([getCourses(), getLabs()]);
+const publishedCourses = new Set(courses.map((course) => course.id.split('/')[0]));
+const labCount = labs.filter((lab) => publishedCourses.has(lab.id.split('/')[0])).length;
+---
+
+<BaseLayout bare description="Lab write-ups for RUET ETE students: DBMS, Python, machine learning and more. Independent and student-run.">
+  <HeroCloud courseCount={courses.length} labCount={labCount} />
+</BaseLayout>

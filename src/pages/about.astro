@@ -1,0 +1,107 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { getCourses, getLabs } from '../lib/content';
+import { SITE, url } from '../lib/site';
+
+const [courses, labs] = await Promise.all([getCourses(), getLabs()]);
+const courseSlugs = new Set(courses.map((course) => course.id.split('/')[0]));
+const labCount = labs.filter((lab) => courseSlugs.has(lab.id.split('/')[0])).length;
+---
+
+<BaseLayout
+  title="About"
+  description="What etelabs is, who writes it, and how the labs are organised."
+>
+  <div class="page">
+    <div class="container">
+      <header class="masthead">
+        <h1 class="masthead__title">A second pass at the lab session.</h1>
+        <p class="masthead__lede">
+          etelabs is a set of lab write-ups for the Electronics and Telecommunication Engineering
+          department at RUET. A class hour moves fast. These pages hold the material that does not fit
+          into one session.
+        </p>
+      </header>
+
+      <div class="about-grid">
+        <div class="about-main prose">
+          <h2>What this is</h2>
+          <p>
+            Every course here is a folder of labs in reading order. Each lab covers one piece of the
+            syllabus: what it is for, how to set it up, the code or query that does the work, and what the
+            output should look like. If a lab has a second half that the class skipped, it is written out
+            too.
+          </p>
+          <p>
+            Read a course from the first lab to the last, or jump straight to the topic you need. The
+            sidebar inside a lab always shows where you are, and the bottom of each page links to the next
+            one, so you never have to go back to an index.
+          </p>
+
+          <h2>How it is written</h2>
+          <p>
+            The site is built with Astro and ships as static HTML. Pages carry almost no JavaScript:
+            a small WebGL shader draws the clouds on the home page, search runs in your browser, and
+            everything else is plain links and text. That keeps it fast on the department Wi-Fi and on a
+            phone running on mobile data.
+          </p>
+          <p>
+            Search combines a fuzzy index with full-text matching, so a misspelled title still returns
+            the right lab. Press <kbd>Ctrl</kbd> <kbd>K</kbd> or <kbd>⌘</kbd> <kbd>K</kbd> anywhere.
+          </p>
+
+          <h2>Who writes it</h2>
+          <p>
+            etelabs is run by students of the ETE department. Nothing here is official course material and
+            no instructor reviews it before it goes up. If a lab note disagrees with what your teacher
+            said in class, ask your teacher.
+          </p>
+
+          <h2>Corrections</h2>
+          <p>
+            Found a typo, a broken query or a topic explained badly? Open an issue or a pull request on{' '}
+            <a href={SITE.github} target="_blank" rel="noopener noreferrer">GitHub</a>.
+          </p>
+
+          <div class="about-callout">
+            <p>
+              <strong>Copyright note.</strong> Lecture slides, lab manuals and question papers belong to
+              their authors. etelabs only publishes original explanations written for this site.
+            </p>
+          </div>
+        </div>
+
+        <aside class="about-card" aria-label="Site facts">
+          <h2>At a glance</h2>
+          <dl>
+            <dt>Courses</dt>
+            <dd>{courses.length}</dd>
+            <dt>Labs</dt>
+            <dd>{labCount}</dd>
+            <dt>Maintained by</dt>
+            <dd>{SITE.author}</dd>
+            <dt>Stack</dt>
+            <dd>Astro, Pagefind, Fuse.js</dd>
+            <dt>Feed</dt>
+            <dd><a href={url('rss.xml')}>RSS</a></dd>
+            <dt>Source</dt>
+            <dd><a href={SITE.github} target="_blank" rel="noopener noreferrer">GitHub</a></dd>
+          </dl>
+          <a class="btn btn--primary about-card__cta" href={url('/labs/')}>
+            Browse labs
+            <Icon name="arrow-right" size={16} />
+          </a>
+        </aside>
+      </div>
+
+      <div class="about-disclaimer">
+        <Icon name="compass" size={18} />
+        <p>
+          etelabs is student-run and independent. It is not affiliated with, sponsored by or endorsed by
+          Rajshahi University of Engineering &amp; Technology.
+        </p>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

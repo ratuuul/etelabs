@@ -1,0 +1,59 @@
+---
+import BrandMark from './BrandMark.astro';
+import Icon from './Icon.astro';
+import { url } from '../lib/site';
+
+interface Props {
+  courseCount: number;
+  labCount: number;
+}
+
+const { courseCount, labCount } = Astro.props;
+---
+
+<section class="hero" data-hero aria-labelledby="hero-title">
+  <canvas class="hero__canvas" data-hero-canvas aria-hidden="true"></canvas>
+  <div class="hero__scrim" aria-hidden="true"></div>
+  <div class="hero__vignette" aria-hidden="true"></div>
+
+  <header class="hero__top">
+    <a class="hero__brand" href={url('/')} aria-label="etelabs home">
+      <BrandMark size={30} />
+      <span>etelabs</span>
+    </a>
+    <span class="hero__dept">RUET ETE</span>
+  </header>
+
+  <div class="hero__center">
+    <p class="hero__kicker">Lab write-ups for RUET ETE students</p>
+    <h1 class="hero__title" id="hero-title">
+      Everything the <span class="hero__title-accent">class hour</span> missed.
+    </h1>
+    <p class="hero__lede">
+      Write-ups for the DBMS, Python and machine learning labs in the RUET ETE syllabus, with setup,
+      code and worked examples.
+    </p>
+    <div class="hero__cta-row">
+      <a class="btn btn-hero" href={url('/labs/')}>
+        Browse labs
+        <Icon name="arrow-right" size={18} stroke={2} class="icon-arrow" />
+      </a>
+    </div>
+  </div>
+
+  <footer class="hero__bottom">
+    <span>Student-run. Not affiliated with RUET.</span>
+    {
+      courseCount > 0 && (
+        <span class="hero__count">
+          {courseCount} {courseCount === 1 ? 'course' : 'courses'} · {labCount}{' '}
+          {labCount === 1 ? 'lab' : 'labs'}
+        </span>
+      )
+    }
+  </footer>
+</section>
+
+<script>
+  import '../scripts/hero-cloud';
+</script>

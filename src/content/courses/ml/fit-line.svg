@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360" role="img" aria-labelledby="fit-title fit-desc">
+  <title id="fit-title">Sensor output against temperature</title>
+  <desc id="fit-desc">Scatter plot of eleven voltage readings from 20 to 70 degrees Celsius with a least-squares line, volts equals 0.0493 times temperature plus 0.0333.</desc>
+  <defs>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1428"/>
+      <stop offset="1" stop-color="#14203c"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffdfad"/>
+      <stop offset="1" stop-color="#ffc97a"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#8baeff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#8baeff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="719" height="359" rx="18" fill="url(#panel)" stroke="#26314d"/>
+  <circle cx="595" cy="70" r="150" fill="url(#halo)"/>
+  <text x="40" y="44" fill="#eef1f6" font-family="Satoshi, Segoe UI, sans-serif" font-size="17" font-weight="700">Sensor calibration</text>
+  <text x="40" y="64" fill="#8f9bb3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="0.06em">VOLTS = 0.0493 × TEMP + 0.0333</text>
+  <line x1="96" y1="273.9" x2="660" y2="273.9" stroke="#1f2a44" stroke-width="1" stroke-dasharray="3 5"/>
+  <text x="84" y="277.9" text-anchor="end" fill="#7f8ca7" font-family="ui-monospace, monospace" font-size="11">1.0</text>
+  <line x1="96" y1="233.5" x2="660" y2="233.5" stroke="#1f2a44" stroke-width="1" stroke-dasharray="3 5"/>
+  <text x="84" y="237.5" text-anchor="end" fill="#7f8ca7" font-family="ui-monospace, monospace" font-size="11">1.5</text>
+  <line x1="96" y1="193.2" x2="660" y2="193.2" stroke="#1f2a44" stroke-width="1" stroke-dasharray="3 5"/>
+  <text x="84" y="197.2" text-anchor="end" fill="#7f8ca7" font-family="ui-monospace, monospace" font-size="11">2.0</text>
+  <line x1="96" y1="152.8" x2="660" y2="152.8" stroke="#1f2a44" stroke-width="1" stroke-dasharray="3 5"/>
+  <text x="84" y="156.8" text-anchor="end" fill="#7f8ca7" font-family="ui-monospace, monospace" font-size="11">2.5</text>
+  <line x1="96" y1="112.5" x2="660" y2="112.5" stroke="#1f2a44" stroke-width="1" stroke-dasharray="3 5"/>
+  <text x="84" y="116.5" text-anchor="end" fill="#7f8ca7" font-family="ui-monospace, monospace" font-size="11">3.0</text>
+  <line x1="96" y1="72.1" x2="660" y2="72.1" stroke="#1f2a44" stroke-width="1" stroke-dasharray="3 5"/>
+  <text x="84" y="76.1" text-anchor="end" fill="#7f8ca7" font-family="ui-monospace, monospace" font-size="11">3.5</text>
+  <line x1="96.0" y1="290" x2="96.0" y2="296" stroke="#3a4a6e" stroke-width="1"/>
+  <text x="96.0" y="314" text-anchor="middle" fill="#7f8ca7" font-family="ui-monospace, monospace" font-size="11">20</text>
+  <line x1="204.5" y1="290" x2="204.5" y2="296" stroke="#3a4a6e" stroke-width="1"/>
+  <text x="204.5" y="314" text-anchor="middle" fill="#7f8ca7" font-family="ui-monospace, monospace" font-size="11">30</text>
+  <line x1="312.9" y1="290" x2="312.9" y2="296" stroke="#3a4a6e" stroke-width="1"/>
+  <text x="312.9" y="314" text-anchor="middle" fill="#7f8ca7" font-family="ui-monospace, monospace" font-size="11">40</text>
+  <line x1="421.4" y1="290" x2="421.4" y2="296" stroke="#3a4a6e" stroke-width="1"/>
+  <text x="421.4" y="314" text-anchor="middle" fill="#7f8ca7" font-family="ui-monospace, monospace" font-size="11">50</text>
+  <line x1="529.8" y1="290" x2="529.8" y2="296" stroke="#3a4a6e" stroke-width="1"/>
+  <text x="529.8" y="314" text-anchor="middle" fill="#7f8ca7" font-family="ui-monospace, monospace" font-size="11">60</text>
+  <line x1="638.3" y1="290" x2="638.3" y2="296" stroke="#3a4a6e" stroke-width="1"/>
+  <text x="638.3" y="314" text-anchor="middle" fill="#7f8ca7" font-family="ui-monospace, monospace" font-size="11">70</text>
+  <line x1="96" y1="290" x2="660" y2="290" stroke="#3a4a6e" stroke-width="1.2"/>
+  <line x1="96" y1="56" x2="96" y2="290" stroke="#3a4a6e" stroke-width="1.2"/>
+  <line x1="85.2" y1="276.3" x2="649.2" y2="69.4" stroke="url(#line)" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="96.0" cy="268.6" r="6.5" fill="#8baeff" fill-opacity="0.16"/>
+  <circle cx="96.0" cy="268.6" r="3.6" fill="#9bbcff" stroke="#0d1428" stroke-width="1.4"/>
+  <circle cx="150.2" cy="254.9" r="6.5" fill="#8baeff" fill-opacity="0.16"/>
+  <circle cx="150.2" cy="254.9" r="3.6" fill="#9bbcff" stroke="#0d1428" stroke-width="1.4"/>
+  <circle cx="204.5" cy="231.1" r="6.5" fill="#8baeff" fill-opacity="0.16"/>
+  <circle cx="204.5" cy="231.1" r="3.6" fill="#9bbcff" stroke="#0d1428" stroke-width="1.4"/>
+  <circle cx="258.7" cy="209.7" r="6.5" fill="#8baeff" fill-opacity="0.16"/>
+  <circle cx="258.7" cy="209.7" r="3.6" fill="#9bbcff" stroke="#0d1428" stroke-width="1.4"/>
+  <circle cx="312.9" cy="197.2" r="6.5" fill="#8baeff" fill-opacity="0.16"/>
+  <circle cx="312.9" cy="197.2" r="3.6" fill="#9bbcff" stroke="#0d1428" stroke-width="1.4"/>
+  <circle cx="367.2" cy="168.2" r="6.5" fill="#8baeff" fill-opacity="0.16"/>
+  <circle cx="367.2" cy="168.2" r="3.6" fill="#9bbcff" stroke="#0d1428" stroke-width="1.4"/>
+  <circle cx="421.4" cy="152.8" r="6.5" fill="#8baeff" fill-opacity="0.16"/>
+  <circle cx="421.4" cy="152.8" r="3.6" fill="#9bbcff" stroke="#0d1428" stroke-width="1.4"/>
+  <circle cx="475.6" cy="133.1" r="6.5" fill="#8baeff" fill-opacity="0.16"/>
+  <circle cx="475.6" cy="133.1" r="3.6" fill="#9bbcff" stroke="#0d1428" stroke-width="1.4"/>
+  <circle cx="529.8" cy="110.9" r="6.5" fill="#8baeff" fill-opacity="0.16"/>
+  <circle cx="529.8" cy="110.9" r="3.6" fill="#9bbcff" stroke="#0d1428" stroke-width="1.4"/>
+  <circle cx="584.1" cy="97.2" r="6.5" fill="#8baeff" fill-opacity="0.16"/>
+  <circle cx="584.1" cy="97.2" r="3.6" fill="#9bbcff" stroke="#0d1428" stroke-width="1.4"/>
+  <circle cx="638.3" cy="70.5" r="6.5" fill="#8baeff" fill-opacity="0.16"/>
+  <circle cx="638.3" cy="70.5" r="3.6" fill="#9bbcff" stroke="#0d1428" stroke-width="1.4"/>
+  <g transform="translate(486 322)">
+    <circle cx="6" cy="3" r="3.6" fill="#9bbcff"/>
+    <text x="18" y="7" fill="#a9b4c9" font-family="Satoshi, Segoe UI, sans-serif" font-size="12">Measured</text>
+    <line x1="104" y1="3" x2="128" y2="3" stroke="#ffdfad" stroke-width="2.6" stroke-linecap="round"/>
+    <text x="136" y="7" fill="#a9b4c9" font-family="Satoshi, Segoe UI, sans-serif" font-size="12">Least-squares fit</text>
+  </g>
+  <text x="50" y="270" fill="#7f8ca7" font-family="Satoshi, Segoe UI, sans-serif" font-size="12" transform="rotate(-90 50 270)">Output (V)</text>
+  <text x="378" y="342" text-anchor="middle" fill="#7f8ca7" font-family="Satoshi, Segoe UI, sans-serif" font-size="12">Temperature (°C)</text>
+</svg>

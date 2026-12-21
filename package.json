@@ -1,0 +1,27 @@
+{
+  "name": "etelabs",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "etelabs — lab write-ups for RUET ETE students. Student-run, independent.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && pagefind --site dist --exclude-selectors \".expressive-code\"",
+    "preview": "astro preview",
+    "astro": "astro",
+    "new": "node scripts/new-lab.mjs"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.4.0",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.2",
+    "astro-expressive-code": "^0.44.4",
+    "fuse.js": "^7.5.0",
+    "sharp": "^0.34.5"
+  },
+  "devDependencies": {
+    "pagefind": "^1.6.0",
+    "typescript": "^5.9.3"
+  }
+}
