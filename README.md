@@ -4,25 +4,49 @@ Lab write-ups for RUET ETE students. Static site built with [Astro](https://astr
 
 This README covers cloning, local setup, adding new posts (labs), pushing to GitHub, and how the site updates automatically on every push via GitHub Actions → GitHub Pages.
 
+## Screenshots
+
+Full-page captures of the built static site (`npm run build`), desktop and mobile.
+
+| Labs index | Lab article |
+| --- | --- |
+| ![Labs index](screenshots/labs-desktop.jpg) | ![Lab: Entities, relationships and the ER model](screenshots/lab-er-model-desktop.jpg) |
+
+![Course page: Database Management Systems](screenshots/course-dbms-desktop.jpg)
+
+| Home | About |
+| --- | --- |
+| ![Home](screenshots/home-desktop.jpg) | ![About](screenshots/about-desktop.jpg) |
+
+| Search | 404 |
+| --- | --- |
+| ![Search](screenshots/search-desktop.jpg) | ![404 page](screenshots/not-found-desktop.jpg) |
+
+| Mobile |
+| --- |
+| ![Home, mobile](screenshots/home-mobile.jpg) |
+| ![Lab: ER model, mobile](screenshots/lab-er-model-mobile.jpg) |
+
 ---
 
 ## Table of contents
 
-1. [Prerequisites](#prerequisites)
-2. [Clone the repository](#clone-the-repository)
-3. [Local development setup](#local-development-setup)
-4. [Available commands](#available-commands)
-5. [Content structure](#content-structure)
-6. [Adding a new post / lab](#adding-a-new-post--lab)
-7. [Frontmatter reference](#frontmatter-reference)
-8. [Markdown authoring guide](#markdown-authoring-guide)
-9. [Publishing a lab](#publishing-a-lab)
-10. [Pushing changes to GitHub](#pushing-changes-to-github)
-11. [Automatic deployment (site updates on push)](#automatic-deployment-site-updates-on-push)
-12. [Configuration & environment variables](#configuration--environment-variables)
-13. [Project map](#project-map)
-14. [Design notes](#design-notes)
-15. [License & affiliation](#license--affiliation)
+1. [Screenshots](#screenshots)
+2. [Prerequisites](#prerequisites)
+3. [Clone the repository](#clone-the-repository)
+4. [Local development setup](#local-development-setup)
+5. [Available commands](#available-commands)
+6. [Content structure](#content-structure)
+7. [Adding a new post / lab](#adding-a-new-post--lab)
+8. [Frontmatter reference](#frontmatter-reference)
+9. [Markdown authoring guide](#markdown-authoring-guide)
+10. [Publishing a lab](#publishing-a-lab)
+11. [Pushing changes to GitHub](#pushing-changes-to-github)
+12. [Automatic deployment (site updates on push)](#automatic-deployment-site-updates-on-push)
+13. [Configuration & environment variables](#configuration--environment-variables)
+14. [Project map](#project-map)
+15. [Design notes](#design-notes)
+16. [License & affiliation](#license--affiliation)
 
 ---
 
