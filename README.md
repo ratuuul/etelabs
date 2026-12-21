@@ -28,7 +28,7 @@ This README covers cloning, local setup, adding new posts (labs), pushing to Git
 
 ## Prerequisites
 
-- [Node.js](https://nodejs.org/) 18 or newer (20 recommended)
+- [Node.js](https://nodejs.org/) 22.23.4 or newer (22 LTS recommended)
 - [npm](https://www.npmjs.com/) (comes with Node.js)
 - A GitHub account and a repository (see [Pushing changes to GitHub](#pushing-changes-to-github))
 - Git installed ([git-scm.com](https://git-scm.com/))
