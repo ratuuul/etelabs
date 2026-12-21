@@ -6,26 +6,16 @@ This README covers cloning, local setup, adding new posts (labs), pushing to Git
 
 ## Screenshots
 
-Full-page captures of the built static site (`npm run build`), desktop and mobile.
+Desktop views of the built static site (`npm run build`): the WebGL hero and
+three lab write-ups.
 
-| Labs index | Lab article |
+| Hero | Lab: Entities, relationships and the ER model |
 | --- | --- |
-| ![Labs index](screenshots/labs-desktop.jpg) | ![Lab: Entities, relationships and the ER model](screenshots/lab-er-model-desktop.jpg) |
+| ![Hero: shader background](screenshots/home-hero.jpg) | ![Lab: ER model](screenshots/lab-er-model.jpg) |
 
-![Course page: Database Management Systems](screenshots/course-dbms-desktop.jpg)
-
-| Home | About |
+| Lab: SQL joins | Lab: Linear regression |
 | --- | --- |
-| ![Home](screenshots/home-desktop.jpg) | ![About](screenshots/about-desktop.jpg) |
-
-| Search | 404 |
-| --- | --- |
-| ![Search](screenshots/search-desktop.jpg) | ![404 page](screenshots/not-found-desktop.jpg) |
-
-| Mobile |
-| --- |
-| ![Home, mobile](screenshots/home-mobile.jpg) |
-| ![Lab: ER model, mobile](screenshots/lab-er-model-mobile.jpg) |
+| ![Lab: SQL joins](screenshots/lab-sql-joins.jpg) | ![Lab: Linear regression](screenshots/lab-linear-regression.jpg) |
 
 ---
 
